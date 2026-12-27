@@ -1,0 +1,137 @@
+<Window x:Class="FlyoutApp.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="IrograFlyout の設定">
+    <ScrollViewer x:Name="Root">
+        <ScrollViewer.Resources>
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="4"/>
+                <Setter Property="Padding" Value="16,12"/>
+                <Setter Property="MinHeight" Value="68"/>
+            </Style>
+            <Style x:Key="Description" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+            <Style x:Key="Section" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Margin" Value="0,16,0,4"/>
+            </Style>
+            <Style TargetType="ToggleSwitch">
+                <Setter Property="OnContent" Value="オン"/>
+                <Setter Property="OffContent" Value="オフ"/>
+                <Setter Property="MinWidth" Value="0"/>
+            </Style>
+        </ScrollViewer.Resources>
+
+        <StackPanel Padding="24,16,24,24" Spacing="4" MaxWidth="720">
+            <TextBlock Text="設定" FontSize="28" FontWeight="SemiBold"/>
+
+            <TextBlock Text="表示" Style="{StaticResource Section}"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE916;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="表示時間"/>
+                        <TextBlock Style="{StaticResource Description}" Text="消えるまでの時間。マウスを乗せている間はカウントが止まります"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock x:Name="DurationText" Width="48" TextAlignment="Right" VerticalAlignment="Center"/>
+                        <Slider x:Name="DurationSlider" Width="160" Minimum="0.5" Maximum="30" StepFrequency="0.5"
+                                IsThumbToolTipEnabled="False" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE718;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="非表示にしない"/>
+                        <TextBlock Style="{StaticResource Description}" Text="自動で消さずに表示し続けます。バツボタンで閉じられます"/>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="NeverHideSwitch" Grid.Column="2"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE8D6;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="曲が変わった時も表示"/>
+                        <TextBlock Style="{StaticResource Description}" Text="キーを押さなくても、曲の切り替えや再生 / 停止で表示します"/>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="TrackChangeSwitch" Grid.Column="2"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="レイアウト" Style="{StaticResource Section}"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE73F;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="コンパクト表示"/>
+                        <TextBlock Style="{StaticResource Description}" Text="高さを抑えた表示にします。シャッフルとリピートは使えません"/>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="CompactSwitch" Grid.Column="2"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE8B1;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="シャッフルボタンを表示"/>
+                        <TextBlock Style="{StaticResource Description}" Text="再生元のアプリが対応していない場合は押せません"/>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="ShuffleSwitch" Grid.Column="2"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE8EE;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="リピートボタンを表示"/>
+                        <TextBlock Style="{StaticResource Description}" Text="押すたびにオフ、全曲、1曲の順で切り替わります"/>
+                    </StackPanel>
+                    <ToggleSwitch x:Name="RepeatSwitch" Grid.Column="2"/>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE7C2;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="操作ボタンの並び"/>
+                        <TextBlock Style="{StaticResource Description}" Text="フライアウト上でボタンをドラッグして並び替えます"/>
+                    </StackPanel>
+                    <Button x:Name="ReorderButton" Grid.Column="2" Content="並び替える" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="外観" Style="{StaticResource Section}"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE790;" FontSize="20"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="テーマ"/>
+                        <TextBlock Style="{StaticResource Description}" Text="フライアウトと設定画面の色"/>
+                    </StackPanel>
+                    <ComboBox x:Name="ThemeBox" Grid.Column="2" MinWidth="140" VerticalAlignment="Center">
+                        <x:String>システム</x:String>
+                        <x:String>ライト</x:String>
+                        <x:String>ダーク</x:String>
+                    </ComboBox>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
